@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-slate-700 antialiased bg-[#f7f6f1]; }
+  h1, h2, h3, h4 { @apply font-display text-ink-900; }
+  ::selection { @apply bg-brand-400 text-ink-900; }
+}
+
+@layer components {
+  .container-x { @apply max-w-7xl mx-auto px-5 sm:px-8; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-600 transition; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/15 bg-white px-6 py-3 text-sm font-semibold text-ink-900 hover:border-ink-900 transition; }
+  .chip { @apply inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-ink-900 ring-1 ring-ink-900/10; }
+  .section { @apply py-20 sm:py-28; }
+  .eyebrow { @apply text-[11px] font-bold tracking-[0.25em] uppercase text-ink-900/60; }
+  .card { @apply rounded-3xl bg-white p-6 ring-1 ring-ink-900/5 hover:ring-ink-900/15 transition; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  .num { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'opsz' 144; }
+}
+
+@layer utilities {
+  .mask-fade-r { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent 100%); mask-image: linear-gradient(to right, #000 80%, transparent 100%); }
+  .scroll-rail { scroll-snap-type: x mandatory; }
+  .scroll-rail > * { scroll-snap-align: start; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .grid-dots { background-image: radial-gradient(circle at 1px 1px, rgba(11,18,32,0.12) 1px, transparent 0); background-size: 20px 20px; }
+  .grid-dots-light { background-image: radial-gradient(circle at 1px 1px, rgba(190,242,100,0.25) 1px, transparent 0); background-size: 24px 24px; }
+}
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+@keyframes blob { 0%,100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55% } 50% { border-radius: 55% 45% 40% 60% / 50% 60% 40% 50% } }
+.animate-blob { animation: blob 12s ease-in-out infinite; }
